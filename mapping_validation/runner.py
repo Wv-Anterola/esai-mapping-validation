@@ -101,7 +101,11 @@ def parse_response(text: str) -> dict[str, object]:
         raise ValueError("scored_construct is required")
     if not evidence_used:
         raise ValueError("evidence_used is required")
-    if not isinstance(inference_steps, int) or inference_steps < 0:
+    if (
+        isinstance(inference_steps, bool)
+        or not isinstance(inference_steps, int)
+        or inference_steps < 0
+    ):
         raise ValueError("inference_steps must be a non-negative integer")
     if not reason:
         raise ValueError("reason is required")

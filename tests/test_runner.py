@@ -33,6 +33,19 @@ def test_parse_response_validates_schema() -> None:
     assert parsed["needs_human_review"] is True
 
 
+def test_parse_response_rejects_boolean_inference_steps() -> None:
+    body = (
+        '{"verdict": "DOWN-RATE", "corrected_strength": "weak-proxy", '
+        '"corrected_basis": "face-validity-only", "scored_construct": "s", '
+        '"evidence_used": "e", "inference_steps": false, "reason": "r", '
+        '"confidence": "possible", "needs_human_review": true}'
+    )
+    with pytest.raises(
+        ValueError, match="inference_steps must be a non-negative integer"
+    ):
+        parse_response(body)
+
+
 def test_prediction_run_is_resumable(workbook: Path, tmp_path: Path) -> None:
     input_path = tmp_path / "edges.csv"
     prompt_path = tmp_path / "prompt.txt"
